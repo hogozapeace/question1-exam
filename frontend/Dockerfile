@@ -1,0 +1,9 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY index.html ./
+COPY vite.config.mjs ./
+COPY frontend ./frontend
+EXPOSE 5173
+CMD ["npm", "run", "frontend:dev", "--", "--host", "0.0.0.0", "--port", "5173"]
